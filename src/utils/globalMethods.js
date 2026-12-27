@@ -11,7 +11,7 @@ export function nullSafe(func, fallbackValue) {
 	try {
 		const value = func();
 		return value === null || value === undefined ? fallbackValue : value;
-	} catch (e) {
+	} catch {
 		return fallbackValue;
 	}
 };

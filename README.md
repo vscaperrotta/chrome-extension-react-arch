@@ -1,127 +1,43 @@
-<h3 align='center'>{{NAME}}</h3>
-<p align='center'>Chrome Extension</p>
+# React Chrome Extension Starter
 
-<br />
-<br />
-<div align='center'>
-   <img src='./assets/icon.png' width='64' />
-</div>
-<br />
-<br />
-<br />
-
-**{{NAME}}** lorem ipsum dolor sit amet.
-
-![CSS Inspector Screenshot](assets/screenshot.png)
-
----
-
-## Key Features
-
-- **FEATURE**: lorem ipsum dolor sit amet.
-
----
-
-## Installation
-
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/vscaperrotta/inspecto-chrome-extension
-   ```
-2. Install dependencies with Yarn:
-   ```bash
-   yarn install
-   ```
-3. Start the development environment:
-   ```bash
-   yarn dev
-   ```
-4. Create a production build:
-   ```bash
-   yarn build
-   ```
-5. Load the extension in Chrome:
-   - Go to `chrome://extensions/`
-   - Enable "Developer mode"
-   - Click "Load unpacked" and select the generated `dist` folder.
-
----
-
-## Available Scripts
-
-Scripts can be run using Yarn:
-
-- **Development**:
-  ```bash
-  yarn dev
-  ```
-  Starts the development environment with Vite.
-
-- **Build**:
-  ```bash
-  yarn build
-  ```
-  Generates the production build.
-
-- **Clear**:
-  ```bash
-  yarn clear
-  ```
-  Clean local dist folder.
-
----
-
-## Project Structure
-
-- **`assets/`**: Static resources such as images and icons.
-- **`config/`**: Additional configuration files.
-- **`public/`**: Static files not processed by the bundler.
-- **`scripts/`**: Utility scripts for automation.
-- **`src/`**: Source code for the extension.
-
----
-
-## Main Dependencies
-
-- **React** (`^19.0.0`) and **React DOM** (`^19.0.0`) for UI management.
-- **Sass** (`^1.83.4`) for advanced styling.
-- **webextension-polyfill** (`^0.12.0`) for cross-browser compatibility.
-- **vite-plugin-static-copy** (`^2.2.0`) to manage static files.
-
----
+A starting point for a Chrome extension built with React, Vite and Sass. It includes a popup, an options page, a background service worker and a content script. Adapt the entry points and permissions to the needs of your extension.
 
 ## Requirements
 
-- **Node.js**: >= 20.18.x
-- **Package Manager**: Yarn (v4.5.0)
+- Node.js 24.24.0 or later (see `.nvmrc`)
+- npm 11.21.3
 
----
+## Getting started
 
-## License
+```bash
+npm install
+npm run build
+```
 
-This project is released under the [MIT](LICENSE.md) license. You are free to use, modify, and redistribute it under the terms of the license.
+Open `chrome://extensions/`, enable **Developer mode**, select **Load unpacked** and choose the generated `dist` directory. Reload the extension after rebuilding it.
 
----
+Update the name, description and version in `package.json`, the permissions and entry points in `src/manifest.js`, and the icons in `public/` before distributing your extension.
 
-## Authors
+## Scripts
 
-Created by Vittorio Scaperrotta.
+- `npm run dev`: start the Vite development server.
+- `npm run build`: build the extension, generate its manifest and create a ZIP archive.
+- `npm run build:watch`: build immediately and repeat every minute; reload the extension in Chrome after each build.
+- `npm run zip`: run the full build and create the ZIP archive.
+- `npm run lint`: check the source with ESLint.
+- `npm run preview`: serve the production build locally.
 
----
+The Vite development server is useful for developing the UI; extension APIs and content scripts must be tested in Chrome with an unpacked build.
 
-## Contributions
+## Project structure
 
-Contributions, bug reports, and suggestions are welcome! Open an issue or submit a pull request in the repository.
+- `src/popup/`: extension popup.
+- `src/options/`: options page.
+- `src/background/`: background service worker.
+- `src/content/`: content script and injected UI.
+- `src/styles/` and `src/utils/`: shared styles and utilities.
+- `src/manifest.js`: manifest definition.
+- `public/`: files copied into the build.
+- `config/` and `scripts/`: build configuration and packaging scripts.
 
----
-
-## Privacy
-
-Refer to the [PRIVACY.md](PRIVACY.md) file for details on the privacy policy.
-
----
-
-## Roadmap
-
-Check the [TODO.md](TODO.md) file for a list of planned features and tasks.
-
+The project is distributed under the [MIT license](LICENSE.md).
